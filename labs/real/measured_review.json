@@ -1,0 +1,61 @@
+{
+ "model": "qwen2.5:7b-instruct",
+ "tuning diffs": {
+  "generalist": {
+   "comments": 21,
+   "right": 4,
+   "false positives": 17,
+   "precision": 0.19,
+   "recall": 0.29,
+   "false-positive rate": 0.81,
+   "comments per diff": 1.05
+  },
+  "generalist, evidence + no style": {
+   "comments": 19,
+   "right": 4,
+   "false positives": 15,
+   "precision": 0.21,
+   "recall": 0.29,
+   "false-positive rate": 0.79,
+   "comments per diff": 0.95
+  },
+  "specialists": {
+   "comments": 48,
+   "right": 6,
+   "false positives": 42,
+   "precision": 0.12,
+   "recall": 0.43,
+   "false-positive rate": 0.88,
+   "comments per diff": 2.4
+  }
+ },
+ "held-out diffs": {
+  "generalist": {
+   "comments": 10,
+   "right": 5,
+   "false positives": 5,
+   "precision": 0.5,
+   "recall": 0.71,
+   "false-positive rate": 0.5,
+   "comments per diff": 1.0
+  },
+  "generalist, evidence + no style": {
+   "comments": 10,
+   "right": 5,
+   "false positives": 5,
+   "precision": 0.5,
+   "recall": 0.71,
+   "false-positive rate": 0.5,
+   "comments per diff": 1.0
+  },
+  "specialists": {
+   "comments": 30,
+   "right": 5,
+   "false positives": 25,
+   "precision": 0.17,
+   "recall": 0.71,
+   "false-positive rate": 0.83,
+   "comments per diff": 3.0
+  }
+ }
+}

@@ -1,0 +1,12 @@
+{"tickets": [
+ {"id": "T-301", "tags": ["money"], "text": "Compute VAT and totals for MDX-1 documents as section 4.2 describes."},
+ {"id": "T-302", "tags": [], "text": "Fill the MDX-1 header: supplier invoice number, store code, and invoice date."},
+ {"id": "T-303", "tags": ["money"], "text": "Send credit notes in MDX-1, referencing the original invoice."},
+ {"id": "T-304", "tags": ["delivery"], "text": "Deliver each document to Meghdut's endpoint, retrying after timeouts."},
+ {"id": "T-305", "tags": [], "text": "Reject documents whose store code is not a valid Meghdut store code."},
+ {"id": "T-306", "tags": ["text"], "text": "Make sure Bangla store and item names arrive correctly."},
+ {"id": "T-307", "tags": [], "text": "Handle invoices that have more lines than MDX-1 allows."},
+ {"id": "T-308", "tags": [], "text": "Give finance a daily report of documents sent, accepted, and duplicated."},
+ {"id": "T-309", "tags": [], "text": "From go-live, send documents in MDX-1 instead of the old CSV export."},
+ {"id": "T-310", "tags": [], "text": "Show a preview of the MDX-1 document on the invoice page."}
+]}

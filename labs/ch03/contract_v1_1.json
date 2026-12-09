@@ -1,0 +1,153 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "Ledgerline MDX-1 status API",
+  "version": "1.1.0"
+ },
+ "paths": {
+  "/v1/documents/{supplier_invoice_no}": {
+   "get": {
+    "parameters": [
+     {
+      "name": "supplier_invoice_no",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "schema": "Document",
+      "example": {
+       "supplier_invoice_no": "INV-00102",
+       "store_code": "MG-042",
+       "status": "accepted",
+       "total": "17250.00",
+       "attempts": 1
+      }
+     },
+     "404": {
+      "schema": "Error",
+      "example": {
+       "error": "not found"
+      }
+     }
+    }
+   }
+  },
+  "/v1/documents": {
+   "get": {
+    "parameters": [
+     {
+      "name": "store_code",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "status",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     },
+     {
+      "name": "since",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "schema": "DocumentList",
+      "example": {
+       "items": [
+        {
+         "supplier_invoice_no": "INV-00102",
+         "store_code": "MG-042",
+         "status": "accepted",
+         "total": "17250.00",
+         "attempts": 1
+        }
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "Document": {
+    "type": "object",
+    "required": [
+     "supplier_invoice_no",
+     "store_code",
+     "status",
+     "total",
+     "attempts"
+    ],
+    "properties": {
+     "supplier_invoice_no": {
+      "type": "string"
+     },
+     "store_code": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string",
+      "enum": [
+       "pending",
+       "accepted",
+       "duplicate",
+       "held",
+       "rejected"
+      ]
+     },
+     "total": {
+      "type": "string"
+     },
+     "attempts": {
+      "type": "integer"
+     },
+     "delivered_at": {
+      "type": "string"
+     }
+    }
+   },
+   "DocumentList": {
+    "type": "object",
+    "required": [
+     "items"
+    ],
+    "properties": {
+     "items": {
+      "type": "array",
+      "items": {
+       "$ref": "Document"
+      }
+     }
+    }
+   },
+   "Error": {
+    "type": "object",
+    "required": [
+     "error"
+    ],
+    "properties": {
+     "error": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

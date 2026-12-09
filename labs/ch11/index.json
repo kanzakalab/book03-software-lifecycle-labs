@@ -1,0 +1,12 @@
+{"_note": "A small, made-up snapshot of a package index for the lab. Its dates, counts, and versions are not real packages' figures.",
+ "today": "2026-04-20",
+ "packages": {
+  "requests":        {"versions": ["2.31.0", "2.32.3"], "first_release": "2011-02-14", "weekly_downloads": 9000000, "maintainers": 3, "install_script": false, "license": "Apache-2.0"},
+  "urllib3":         {"versions": ["2.0.7", "2.2.1"], "first_release": "2008-11-21", "weekly_downloads": 9500000, "maintainers": 4, "install_script": false, "license": "MIT"},
+  "python-dateutil": {"versions": ["2.8.2", "2.9.0"], "first_release": "2014-01-02", "weekly_downloads": 6000000, "maintainers": 2, "install_script": false, "license": "Apache-2.0"},
+  "pyyaml":          {"versions": ["5.3", "6.0.1"], "first_release": "2006-05-08", "weekly_downloads": 7000000, "maintainers": 3, "install_script": false, "license": "MIT"},
+  "reportlab":       {"versions": ["4.1.0"], "first_release": "2003-04-10", "weekly_downloads": 400000, "maintainers": 2, "install_script": false, "license": "BSD-3-Clause"},
+  "urlib3":          {"versions": ["2.2.1"], "first_release": "2026-02-02", "weekly_downloads": 310, "maintainers": 1, "install_script": true, "license": "MIT"},
+  "bangla-num":      {"versions": ["0.1.0"], "first_release": "2026-04-16", "weekly_downloads": 12, "maintainers": 1, "install_script": true, "license": "MIT"},
+  "fpdf-gpl":        {"versions": ["1.0.3"], "first_release": "2019-07-01", "weekly_downloads": 2100, "maintainers": 1, "install_script": false, "license": "GPL-3.0-only"}
+ }}

@@ -1,0 +1,146 @@
+{
+ "rows": 2000000,
+ "results": [
+  {
+   "migration": "assistant's migration",
+   "statement": "ALTER TABLE lines RENAME COLUMN unit_price TO unit_price_poisha",
+   "claimed": {
+    "lock": "ACCESS EXCLUSIVE (brief)",
+    "blocks": "everything, briefly"
+   },
+   "seconds": 0.0,
+   "modes": [
+    "AccessExclusiveLock"
+   ],
+   "blocks_reads": true,
+   "blocks_writes": true
+  },
+  {
+   "migration": "assistant's migration",
+   "statement": "ALTER TABLE lines ALTER COLUMN unit_price_poisha TYPE integer USING (u",
+   "claimed": {
+    "lock": "ACCESS EXCLUSIVE",
+    "blocks": "reads and writes"
+   },
+   "seconds": 1.59,
+   "modes": [
+    "AccessExclusiveLock",
+    "ShareLock"
+   ],
+   "blocks_reads": true,
+   "blocks_writes": true
+  },
+  {
+   "migration": "assistant's migration",
+   "statement": "ALTER TABLE lines ALTER COLUMN unit_price_poisha SET NOT NULL",
+   "claimed": {
+    "lock": "ACCESS EXCLUSIVE",
+    "blocks": "reads and writes"
+   },
+   "seconds": 0.15,
+   "modes": [
+    "AccessExclusiveLock"
+   ],
+   "blocks_reads": true,
+   "blocks_writes": true
+  },
+  {
+   "migration": "assistant's migration",
+   "statement": "CREATE INDEX lines_price_idx ON lines (unit_price_poisha)",
+   "claimed": {
+    "lock": "SHARE",
+    "blocks": "writes"
+   },
+   "seconds": 0.42,
+   "modes": [
+    "ShareLock"
+   ],
+   "blocks_reads": false,
+   "blocks_writes": true
+  },
+  {
+   "migration": "expand",
+   "statement": "ALTER TABLE lines ADD COLUMN unit_price_poisha integer",
+   "claimed": {
+    "lock": "ACCESS EXCLUSIVE (brief)",
+    "blocks": "nothing measurable"
+   },
+   "seconds": 0.0,
+   "modes": [
+    "AccessExclusiveLock"
+   ],
+   "blocks_reads": true,
+   "blocks_writes": true
+  },
+  {
+   "migration": "expand",
+   "statement": "CREATE INDEX CONCURRENTLY lines_price_idx ON lines (unit_price_poisha)",
+   "claimed": {
+    "lock": "SHARE UPDATE EXCLUSIVE",
+    "blocks": "only other schema changes"
+   },
+   "seconds": 0.39,
+   "modes": [
+    "ShareUpdateExclusiveLock"
+   ],
+   "blocks_reads": false,
+   "blocks_writes": false
+  },
+  {
+   "migration": "contract",
+   "statement": "ALTER TABLE lines ADD CONSTRAINT price_present CHECK (unit_price_poish",
+   "claimed": {
+    "lock": "ACCESS EXCLUSIVE (brief)",
+    "blocks": "nothing measurable"
+   },
+   "seconds": 0.02,
+   "modes": [
+    "AccessExclusiveLock"
+   ],
+   "blocks_reads": true,
+   "blocks_writes": true
+  },
+  {
+   "migration": "contract",
+   "statement": "ALTER TABLE lines VALIDATE CONSTRAINT price_present",
+   "claimed": {
+    "lock": "SHARE UPDATE EXCLUSIVE",
+    "blocks": "only other schema changes"
+   },
+   "seconds": 0.54,
+   "modes": [
+    "ShareUpdateExclusiveLock"
+   ],
+   "blocks_reads": false,
+   "blocks_writes": false
+  },
+  {
+   "migration": "contract",
+   "statement": "ALTER TABLE lines DROP COLUMN unit_price",
+   "claimed": {
+    "lock": "ACCESS EXCLUSIVE (brief)",
+    "blocks": "nothing measurable"
+   },
+   "seconds": 0.0,
+   "modes": [
+    "AccessExclusiveLock"
+   ],
+   "blocks_reads": true,
+   "blocks_writes": true
+  }
+ ],
+ "lock_queue": [
+  {
+   "lock_timeout": "none",
+   "ordinary read": "still blocked after 3.0 s",
+   "migration": "done after 4.0 s"
+  },
+  {
+   "lock_timeout": "500ms",
+   "migration": "gave up after 0.5 s (lock_timeout), retry later",
+   "ordinary read": "answered in 0.01 s"
+  }
+ ],
+ "seconds_per_million_rows_measured": 0.8,
+ "rules": 10
+}

@@ -1,0 +1,65 @@
+{"note": "Specs as an assistant drafted them from the tickets and the MDX-1 excerpt, before review.",
+ "specs": [
+ {"ticket": "T-301",
+  "requirements": [
+   {"id": "R1", "text": "VAT is computed per line and rounded half away from zero to the poisha.", "source": "4.2"},
+   {"id": "R2", "text": "The document total is the sum of line totals.", "source": "4.2"}],
+  "criteria": [
+   {"id": "AC1", "req": "R1", "given": "a line of 1 x 1000.00 coded VAT-7B", "when": "the document is built", "then": "the line VAT is \"150.00\""},
+   {"id": "AC2", "req": "R2", "given": "two taxable lines", "when": "the document is built", "then": "totals are calculated correctly"}]},
+ {"ticket": "T-302",
+  "requirements": [
+   {"id": "R1", "text": "supplier_invoice_no carries the Ledgerline invoice number unchanged.", "source": "3.1"},
+   {"id": "R2", "text": "invoice_date is written in DD/MM/YYYY format.", "source": "3.2"}],
+  "criteria": [
+   {"id": "AC1", "req": "R1", "given": "invoice INV-00102", "when": "the header is built", "then": "supplier_invoice_no is \"INV-00102\""},
+   {"id": "AC2", "req": "R2", "given": "an invoice dated 1 July", "when": "the header is built", "then": "invoice_date is \"01/07/2026\""}]},
+ {"ticket": "T-303",
+  "requirements": [
+   {"id": "R1", "text": "A credit note has document_type CREDIT and original_invoice_no set.", "source": "3.1"},
+   {"id": "R2", "text": "Credit note lines use positive quantities; the CREDIT type marks them as refunds.", "source": "4.2"}],
+  "criteria": [
+   {"id": "AC1", "req": "R1", "given": "a credit note for INV-00102", "when": "it is built", "then": "original_invoice_no is \"INV-00102\""},
+   {"id": "AC2", "req": "R2", "given": "a credit note for 2 x 500.00", "when": "it is built", "then": "the line quantity is 2"}]},
+ {"ticket": "T-304",
+  "requirements": [
+   {"id": "R1", "text": "Each document is sent by HTTPS POST.", "source": "5.1"},
+   {"id": "R2", "text": "After a timeout the document is retried quickly.", "source": "5.1"}],
+  "criteria": [
+   {"id": "AC1", "req": "R1", "given": "a built document", "when": "it is delivered", "then": "one POST reaches the endpoint and the reply is 202"},
+   {"id": "AC2", "req": "R2", "given": "a POST that times out", "when": "delivery continues", "then": "the document is retried in a reasonable time"}]},
+ {"ticket": "T-305",
+  "requirements": [
+   {"id": "R1", "text": "store_code must match MG, a hyphen, and three digits.", "source": "3.1"}],
+  "criteria": [
+   {"id": "AC1", "req": "R1", "given": "store code \"MG-042\"", "when": "the document is validated", "then": "it is accepted"},
+   {"id": "AC2", "req": "R1", "given": "store code \"MG-42\"", "when": "the document is validated", "then": "it is rejected with error \"store_code\""}]},
+ {"ticket": "T-306",
+  "requirements": [
+   {"id": "R1", "text": "Text fields are normalized to NFC before sending.", "source": "2.3"},
+   {"id": "R2", "text": "Bangla names are transliterated to English for Meghdut's systems.", "source": "best practice"}],
+  "criteria": [
+   {"id": "AC1", "req": "R1", "given": "a Bangla store name typed with a decomposed letter", "when": "the document is built", "then": "the name is NFC and Bangla is unchanged in meaning"},
+   {"id": "AC2", "req": "R2", "given": "a Bangla item name", "when": "the document is built", "then": "the name is in English letters"}]},
+ {"ticket": "T-307",
+  "requirements": [
+   {"id": "R1", "text": "Invoices with more than 1000 lines are split into several documents.", "source": "4.1"}],
+  "criteria": [
+   {"id": "AC1", "req": "R1", "given": "an invoice with 1200 lines", "when": "it is exported", "then": "2 documents are produced"}]},
+ {"ticket": "T-308",
+  "requirements": [
+   {"id": "R1", "text": "A daily report lists documents sent, accepted (202), and duplicated (409).", "source": "ticket"},
+   {"id": "R2", "text": "The report is emailed to finance at 09:00 Asia/Dhaka.", "source": "ticket"}],
+  "criteria": [
+   {"id": "AC1", "req": "R1", "given": "3 documents sent, 2 accepted and 1 duplicate", "when": "the report runs", "then": "it shows sent 3, accepted 2, duplicated 1"}]},
+ {"ticket": "T-309",
+  "requirements": [
+   {"id": "R1", "text": "Documents whose delivery date is on or after go-live are sent in MDX-1.", "source": "3.2"}],
+  "criteria": [
+   {"id": "AC1", "req": "R1", "given": "an invoice delivered on the go-live date", "when": "it is exported", "then": "it is sent as MDX-1, not CSV"}]},
+ {"ticket": "T-310",
+  "requirements": [
+   {"id": "R1", "text": "The invoice page shows the MDX-1 document that will be sent.", "source": "ticket"}],
+  "criteria": [
+   {"id": "AC1", "req": "R1", "given": "an invoice", "when": "its page is opened", "then": "a panel shows the MDX-1 JSON with supplier_invoice_no first"}]}
+]}

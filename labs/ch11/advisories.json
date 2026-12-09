@@ -1,0 +1,5 @@
+{"_note": "Lab advisories with made-up identifiers.",
+ "advisories": [
+  {"id": "LAB-ADV-0007", "package": "pyyaml", "affected": ["5.3"], "fixed": "6.0.1", "summary": "unsafe load can run arbitrary code"},
+  {"id": "LAB-ADV-0012", "package": "requests", "affected": ["2.31.0"], "fixed": "2.32.3", "summary": "credentials leak on cross-host redirect"}
+ ]}
